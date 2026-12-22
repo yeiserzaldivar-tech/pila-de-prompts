@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pila de Prompts — Directorio de Prompts y Skills de IA</title>
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --surface: #ffffff;
+      --surface-muted: #f0f0ec;
+      --border: #e4e4df;
+      --border-strong: #d0d0c8;
+      --text: #1b222c;
+      --text-muted: #5f6876;
+      --text-soft: #858e9c;
+      --accent: #3949ab;
+      --accent-hover: #2d3a8c;
+      --accent-soft: #eef0fb;
+      --skill-bg: #fdf1ec;
+      --skill-text: #b8441e;
+      --prompt-bg: #eef2ff;
+      --prompt-text: #3444a3;
+      --warn-bg: #fff8eb;
+      --warn-border: #f3dfb6;
+      --warn-text: #7c5210;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(27, 34, 44, 0.04);
+      --shadow-md: 0 10px 30px rgba(27, 34, 44, 0.08);
+      --shadow-lg: 0 24px 60px rgba(27, 34, 44, 0.16);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header sticky */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 246, 244, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--text);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-soft);
+      font-weight: 500;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 620px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 74px 0 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(57, 73, 171, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .count-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-muted);
+      border-color: var(--text-soft);
+    }
+
+    /* Filter strip */
+    .filters-bar {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 20px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pills-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    .type-switch {
+      display: inline-flex;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .type-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .type-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Data source notice */
+    .source-banner {
+      max-width: 1380px;
+      margin: 6px auto 0;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-soft);
+      flex-wrap: wrap;
+    }
+
+    .source-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2e8b57;
+    }
+
+    .link-btn {
+      border: none;
+      background: none;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      text-decoration: underline;
+    }
+
+    /* Masonry Pinterest grid */
+    .main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 20px 64px;
+    }
+
+    .masonry-grid {
+      column-count: 4;
+      column-gap: 18px;
+    }
+
+    @media (max-width: 1200px) {
+      .masonry-grid { column-count: 3; }
+    }
+    @media (max-width: 860px) {
+      .masonry-grid { column-count: 2; column-gap: 14px; }
+    }
+    @media (max-width: 560px) {
+      .masonry-grid { column-count: 1; }
+      .topbar-inner { padding: 12px 14px; }
+      .filters-bar { padding: 12px 14px 6px; }
+      .main { padding: 14px 14px 52px; }
+      .topbar-actions { width: 100%; justify-content: space-between; margin-left: 0; }
+    }
+
+    .card {
+      break-inside: avoid;
+      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .card-media {
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .visual-preview {
+      padding: 18px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visual-preview.tall { min-height: 170px; }
+    .visual-preview.medium { min-height: 138px; }
+    .visual-preview.compact { min-height: 112px; }
+
+    .visual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .visual-cat-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.78;
+    }
+
+    .visual-snippet {
+      font-size: 12.5px;
+      line-height: 1.45;
+      font-family: var(--font-mono);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(27, 34, 44, 0.08);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-prompt {
+      background: var(--prompt-bg);
+      color: var(--prompt-text);
+    }
+
+    .badge-skill {
+      background: var(--skill-bg);
+      color: var(--skill-text);
+    }
+
+    .badge-tool {
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 15px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+    }
+
+    .card-title:hover {
+      color: var(--accent);
+    }
+
+    .card-summary {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.48;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      color: var(--text-soft);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 16px;
+      border-top: 1px solid var(--border);
+      background: #fafaf8;
+    }
+
+    .btn-copy {
+      flex: 1;
+      height: 36px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-copy:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-copy:active {
+      transform: scale(0.98);
+    }
+
+    .btn-copy.copied {
+      background: #1f7a4c;
+    }
+
+    .btn-view {
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-view:hover {
+      background: var(--surface-muted);
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      max-width: 460px;
+      margin: 60px auto;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 40px 24px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state h3 {
+      margin: 12px 0 6px;
+      font-size: 18px;
+    }
+
+    .empty-state p {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 24, 30, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      background: var(--surface);
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalIn 0.18s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-title {
+      margin: 8px 0 4px;
+      font-size: 22px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-summary {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: var(--border);
+    }
+
+    .modal-body {
+      padding: 20px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-soft);
+      margin: 0 0 8px;
+    }
+
+    .prompt-box {
+      background: #fafaf8;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    .var-highlight {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(57, 73, 171, 0.22);
+      border-radius: 5px;
+      padding: 0 5px;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    .var-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .var-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(57, 73, 171, 0.18);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    .info-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      font-size: 13.5px;
+    }
+
+    .info-box.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .info-box.warn .section-label {
+      color: #9b6614;
+    }
+
+    .modal-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background: #fafaf8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-meta {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .modal-footer .btn-copy {
+      flex: 0 0 auto;
+      padding: 0 22px;
+      height: 42px;
+      font-size: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    /* Subtle category gradients */
+    .theme-edicion-video { background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); color: #27327a; }
+    .theme-e-commerce { background: linear-gradient(135deg, #fef3eb 0%, #fde4d4 100%); color: #8c3d19; }
+    .theme-marketing { background: linear-gradient(135deg, #ebf7f1 0%, #d4efe2 100%); color: #195c3f; }
+    .theme-imagenes { background: linear-gradient(135deg, #f5effb 0%, #e9dcf9 100%); color: #542e85; }
+    .theme-productividad { background: linear-gradient(135deg, #f1f4f8 0%, #e3e9f1 100%); color: #2a3c54; }
+  </style>
+</head>
+<body>
+
+  <!-- Header fijo -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand" id="brandReset">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="2"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="2"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="2"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="2"></rect>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Pila de Prompts</span>
+          <span class="brand-sub">Prompts y skills listos para usar</span>
+        </div>
+      </a>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Buscar por título, herramienta, etiqueta o contenido..."
+          autocomplete="off"
+        />
+        <button type="button" id="clearSearchBtn" class="search-clear">Limpiar</button>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="count-badge" id="resultCount">0 fichas</span>
+        <input type="file" id="jsonFileInput" class="hidden-input" accept=".json,application/json" />
+        <button type="button" class="btn-ghost" id="loadJsonBtn" title="Cargar tu propio archivo data.json para previsualizarlo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          Cargar data.json
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de filtros -->
+  <section class="filters-bar" aria-label="Filtros del catálogo">
+    <div class="pills-row" id="categoryPills"></div>
+
+    <div class="type-switch" role="group" aria-label="Filtrar por tipo">
+      <button type="button" class="type-btn active" data-type="todos">Todos</button>
+      <button type="button" class="type-btn" data-type="prompt">Prompts</button>
+      <button type="button" class="type-btn" data-type="skill">Skills</button>
+    </div>
+  </section>
+
+  <div class="source-banner">
+    <span class="source-status">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="dataSourceLabel">Mostrando datos de ejemplo integrados (8 fichas)</span>
+    </span>
+    <button type="button" class="link-btn" id="resetDataBtn" style="display: none;">Volver a los datos de ejemplo</button>
+  </div>
+
+  <!-- Grid Masonry -->
+  <main class="main">
+    <div class="masonry-grid" id="cardsGrid"></div>
+
+    <div class="empty-state" id="emptyState">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#858e9c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+        <line x1="8" y1="11" x2="14" y2="11"></line>
+      </svg>
+      <h3>No encontramos fichas con esos filtros</h3>
+      <p>Prueba con otra palabra clave, cambia la categoría o limpia la búsqueda para ver todo el catálogo.</p>
+      <button type="button" class="btn-ghost" id="emptyResetBtn">Limpiar filtros</button>
+    </div>
+  </main>
+
+  <!-- Modal de detalle -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;" id="modalBadges"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <p class="modal-summary" id="modalSummary"></p>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Cerrar ficha">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modalImageWrap" style="display:none; border-radius:12px; overflow:hidden; border:1px solid var(--border);">
+          <img id="modalImage" src="" alt="" style="width:100%; height:auto; display:block;" />
+        </div>
+
+        <div>
+          <p class="section-label">Prompt / Instrucción lista para copiar</p>
+          <div class="prompt-box" id="modalContent"></div>
+        </div>
+
+        <div id="modalVarsWrap">
+          <p class="section-label">Variables a reemplazar antes de ejecutar</p>
+          <div class="var-pills" id="modalVars"></div>
+        </div>
+
+        <div>
+          <p class="section-label">Extracto del resultado real</p>
+          <div class="info-box" id="modalExtracto"></div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <p class="section-label">Parámetros / ajustes</p>
+            <div id="modalParametros"></div>
+          </div>
+          <div class="info-box warn">
+            <p class="section-label">Cuándo NO usarlo</p>
+            <div id="modalNoUsarlo"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-meta" id="modalMeta"></div>
+        <button type="button" class="btn-copy" id="modalCopyBtn">Copiar prompt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Copiado al portapapeles</span>
+  </div>
+
+  <script>
+    // Datos integrados con el esquema exacto para funcionar offline o en GitHub Pages
+    const DEFAULT_DATA = [
+      {
+        "id": "edicion-broll-001",
+        "slug": "lista-broll-retencion-shorts",
+        "titulo": "Lista de B-roll para retención en Shorts",
+        "tipo": "prompt",
+        "categoria": "edicion-video",
+        "tags": ["b-roll", "retencion", "guion"],
+        "herramienta": "Claude / ChatGPT",
+        "dificultad": "facil",
+        "actualizado": "2026-12-22",
+        "resumen": "Convierte un guion hablado en una tabla de cortes visuales cada 3-4 segundos para evitar caídas de audiencia.",
+        "variables": ["GUION_COMPLETO", "ESTILO_VISUAL", "DURACION_OBJETIVO"],
+        "contenido": "Actúa como editor de video especializado en retención para formato vertical.\n\nAnaliza este guion:\n[GUION_COMPLETO]\n\nObjetivo: duración de [DURACION_OBJETIVO] con estilo visual [ESTILO_VISUAL].\n\nDevuelve una tabla con 4 columnas:\n1. Frase exacta del guion\n2. Tipo de plano o B-roll sugerido\n3. Texto en pantalla (máximo 4 palabras)\n4. Efecto o transición recomendada\n\nRegla: cambia el estímulo visual al menos cada 3-4 segundos. Evita sugerir imágenes genéricas de banco.",
+        "resultado": {
+          "imagen_url": "",
+          "alt": "Tabla con cortes de B-roll y textos en pantalla generados a partir de un guion",
+          "extracto": "Frase: 'El error que casi todos cometen' | B-roll: Primer plano borrando un timeline | Texto: 'NO HAGAS ESTO' | Efecto: Zoom rápido + whoosh"
+        },
+        "parametros": "No requiere ajustes extra. Si el guion pasa de 90 segundos, divídelo en 2 partes.",
+        "cuando_no_usarlo": "Si tu video es un tutorial de pantalla paso a paso donde el espectador necesita ver la interfaz fija.",
+        "fuente": "Propio / probado"
+      },
+      {
+        "id": "ecom-ficha-002",
+        "slug": "ficha-producto-beneficios-objeciones",
+        "titulo": "Ficha de producto orientada a conversión",
+        "tipo": "prompt",
+        "categoria": "e-commerce",
+        "tags": ["copywriting", "ficha", "ventas"],
+        "herramienta": "ChatGPT / Claude",
+        "dificultad": "facil",
+        "actualizado": "2026-12-20",
+        "resumen": "Transforma características técnicas aburridas en beneficios claros y responde las 3 objeciones principales antes de comprar.",
+        "variables": ["NOMBRE_PRODUCTO", "CARACTERISTICAS_LISTA", "CLIENTE_IDEAL"],
+        "contenido": "Eres copywriter senior de e-commerce.\n\nProducto: [NOMBRE_PRODUCTO]\nCliente ideal: [CLIENTE_IDEAL]\nCaracterísticas técnicas:\n[CARACTERISTICAS_LISTA]\n\nRedacta una ficha de producto con:\n- Titular de beneficio principal (máx. 10 palabras)\n- 4 viñetas que traduzcan cada característica en un resultado cotidiano\n- Mini bloque de 'Por qué elegirlo vs. la alternativa común'\n- 3 preguntas frecuentes que eliminen las dudas de compra más comunes\n\nTono: directo, cercano y sin exageraciones vacías como 'revolucionario'.",
+        "resultado": {
+          "imagen_url": "",
+          "alt": "Estructura de ficha de producto con viñetas de beneficios y FAQs",
+          "extracto": "Antes: 'Batería de 5000 mAh'. Después: 'Trabaja dos días enteros fuera de casa sin buscar un enchufe ni cargar cables extra'."
+        },
+        "parametros": "Pega las reseñas reales de clientes si las tienes para que el lenguaje suene natural.",
+        "cuando_no_usarlo": "Para productos regulados (salud, suplementos) donde no puedes hacer afirmaciones sin revisión legal.",
+        "fuente": "Propio / probado"
+      },
+      {
+        "id": "mkt-angulos-003",
+        "slug": "skill-auditor-angulos-anuncios",
+        "titulo": "Skill: Auditor de ángulos para anuncios pagados",
+        "tipo": "skill",
+        "categoria": "marketing",
+        "tags": ["ads", "angulos", "creatividades"],
+        "herramienta": "Claude / ChatGPT",
+        "dificultad": "media",
+        "actualizado": "2026-12-19",
+        "resumen": "Instrucción de sistema reutilizable para evaluar un anuncio antes de invertir presupuesto y proponer 3 ángulos más fuertes.",
+        "variables": ["OFERTA", "CANAL_ANUNCIO", "TEXTO_ACTUAL"],
+        "contenido": "### Rol y propósito\nActúa como estratega de medios pagados enfocado en rendimiento. Tu tarea es auditar borradores de anuncios y detectar dónde se pierde la atención o la credibilidad.\n\n### Datos de entrada\n- Oferta: [OFERTA]\n- Canal: [CANAL_ANUNCIO]\n- Borrador actual: [TEXTO_ACTUAL]\n\n### Proceso de revisión (síguelo en orden)\n1. Evalúa el gancho inicial (1 a 10) y explica en 1 frase por qué alguien seguiría o dejaría de hacer scroll.\n2. Señala frases genéricas que podría decir cualquier competidor.\n3. Reescribe 3 variantes con ángulos distintos: (a) dolor específico, (b) prueba o comparación, (c) curiosidad con dato concreto.",
+        "resultado": {
+          "imagen_url": "",
+          "alt": "Diagnóstico de anuncio con puntuación del gancho y 3 reescrituras",
+          "extracto": "Gancho: 4/10 — 'Mejora tu productividad hoy' suena a plantilla. Variante recomendada: 'Pierdes 6 horas a la semana copiando los mismos reportes'."
+        },
+        "parametros": "Úsalo como instrucciones personalizadas de un proyecto para pegar anuncios nuevos cada semana.",
+        "cuando_no_usarlo": "En campañas de puro branding donde no buscas respuesta directa ni clics inmediatos.",
+        "fuente": "Curado y probado"
+      },
+      {
+        "id": "img-direccion-004",
+        "slug": "escena-editorial-producto-estudio",
+        "titulo": "Fotografía editorial de producto en estudio",
+        "tipo": "prompt",
+        "categoria": "imagenes",
+        "tags": ["producto", "iluminacion", "estudio"],
+        "herramienta": "Midjourney / Flux",
+        "dificultad": "media",
+        "actualizado": "2026-12-18",
+        "resumen": "Genera fondos minimalistas con luz lateral suave para elevar fotos de frascos, cajas o gadgets sin aspecto artificial.",
+        "variables": ["DESCRIPCION_PRODUCTO", "MATERIAL_BASE", "PALETA_COLOR"],
+        "contenido": "Editorial studio product photography of [DESCRIPCION_PRODUCTO] placed on a textured [MATERIAL_BASE] plinth, soft diffused directional daylight from the left, crisp natural contact shadows, clean minimalist background in [PALETA_COLOR], shot on 85mm lens, shallow depth of field, subtle film grain, ultra-realistic materials, commercial magazine aesthetic --ar 4:5 --style raw",
+        "resultado": {
+          "imagen_url": "",
+          "alt": "Escena de estudio minimalista con sombras suaves para fotografía de producto",
+          "extracto": "Funciona mejor con 2 colores neutros y 1 material táctil (travertino, lino crudo o aluminio cepillado)."
+        },
+        "parametros": "Relación 4:5 para feed/catálogo o 16:9 para banner. Mantén --style raw para evitar brillos plásticos.",
+        "cuando_no_usarlo": "Si necesitas que el texto exacto de una etiqueta pequeña sea 100% legible sin retocar en edición.",
+        "fuente": "Curado y probado"
+      },
+      {
+        "id": "prod-skill-reunion-005",
+        "slug": "skill-notas-reunion-a-tareas",
+        "titulo": "Skill: De transcripción de reunión a plan de acción",
+        "tipo": "skill",
+        "categoria": "productividad",
+        "tags": ["reuniones", "resumen", "operaciones"],
+        "herramienta": "ChatGPT / Claude / Notion AI",
+        "dificultad": "facil",
+        "actualizado": "2026-12-21",
+        "resumen": "Elimina el relleno de cualquier transcripción y extrae solo decisiones cerradas, responsables, fechas y bloqueos.",
+        "variables": ["TRANSCRIPCION", "EQUIPO"],
+        "contenido": "### Reglas de salida\n- No redactes párrafos largos ni narres 'primero hablaron de...'.\n- Usa únicamente información explícita de la transcripción. Si falta un responsable o fecha, escribe 'Por definir'.\n\n### Contexto\nEquipo participante: [EQUIPO]\nTranscripción:\n[TRANSCRIPCION]\n\n### Formato obligatorio\n1. **Decisiones tomadas** (máximo 5 bullets)\n2. **Tabla de acciones**: Tarea | Responsable | Fecha límite | Dependencia\n3. **Temas abiertos / sin resolver** (solo lo que requiere otra llamada)",
+        "resultado": {
+          "imagen_url": "",
+          "alt": "Tabla limpia de tareas con responsables y fechas extraídas de una reunión",
+          "extracto": "Tarea: Enviar propuesta v2 | Responsable: Sofía | Fecha límite: Jueves 24 | Dependencia: Precios finales de envíos"
+        },
+        "parametros": "Si la transcripción supera 45 minutos, pásala en dos bloques y pide consolidar las tablas al final.",
+        "cuando_no_usarlo": "En sesiones creativas de lluvia de ideas donde el contexto y los matices importan más que la lista de tareas.",
+        "fuente": "Propio / probado"
+      },
+      {
+        "id": "edicion-subtitulos-006",
+        "slug": "skill-cortes-y-titulares-podcast",
+        "titulo": "Skill: Extractor de clips virales desde podcast",
+        "tipo": "skill",
+        "categoria": "edicion-video",
+        "tags": ["podcast", "clips", "tiktok"],
+        "herramienta": "Claude / ChatGPT",
+        "dificultad": "media",
+        "actualizado": "2026-12-17",
+        "resumen": "Detecta los 5 momentos con mayor tensión, humor o aprendizaje dentro de una entrevista larga y sugiere el gancho visual.",
+        "variables": ["TRANSCRIPCION_TIMESTAMP", "AUDIENCIA"],
+        "contenido": "Actúa como productor de clips cortos para [AUDIENCIA].\n\nLee esta transcripción con marcas de tiempo:\n[TRANSCRIPCION_TIMESTAMP]\n\nIdentifica exactamente 5 fragmentos de entre 25 y 55 segundos que funcionen de forma independiente (sin necesitar haber visto el resto del episodio).\n\nPara cada clip entrega:\n- Rango exacto (inicio -> fin)\n- Título corto para la portada (máx. 5 palabras)\n- Por qué engancha en los primeros 3 segundos\n- Frase sugerida para cerrar con pregunta en comentarios",
+        "resultado": {
+          "imagen_url": "",
+          "alt": "Listado de clips con marcas de tiempo y título para portada",
+          "extracto": "Clip #2 (14:12 -> 14:49) | Portada: 'Cobrar barato sale caro' | Motivo: Contraste inmediato con un ejemplo real de cliente perdido."
+        },
+        "parametros": "Exporta la transcripción en formato SRT o TXT con timestamps desde tu editor antes de pegarla.",
+        "cuando_no_usarlo": "Si la entrevista depende de apoyo visual constante (demostraciones físicas) que no aparecen en el texto.",
+        "fuente": "Propio / probado"
+      },
+      {
+        "id": "mkt-calendario-007",
+        "slug": "calendario-contenido-1-idea-5-formatos",
+        "titulo": "Multiplica 1 idea en 5 piezas de contenido",
+        "tipo": "prompt",
+        "categoria": "marketing",
+        "tags": ["contenido", "redes", "repurposing"],
+        "herramienta": "ChatGPT / Claude",
+        "dificultad": "facil",
+        "actualizado": "2026-12-15",
+        "resumen": "Convierte una sola experiencia o aprendizaje semanal en un carrusel, un guion corto, un post de texto, una historia y un correo.",
+        "variables": ["IDEA_CENTRAL", "EXPERIENCIA_REAL", "OBJETIVO"],
+        "contenido": "Toma esta idea central: [IDEA_CENTRAL]\nBasada en este ejemplo o experiencia real: [EXPERIENCIA_REAL]\nObjetivo de la semana: [OBJETIVO]\n\nConvierte esa única idea en 5 piezas nativas (sin repetir las mismas frases):\n1. Guion de video vertical de 25 segundos (gancho + punto + cierre)\n2. Esquema de carrusel de 6 láminas (título por lámina)\n3. Post corto para X/LinkedIn (menos de 120 palabras)\n4. Secuencia de 2 historias interactivas con encuesta\n5. Asunto + primer párrafo para newsletter",
+        "resultado": {
+          "imagen_url": "",
+          "alt": "Plan de 5 piezas de contenido derivadas de una sola idea",
+          "extracto": "Misma idea, 5 entradas distintas: problema directo en Reels, paso a paso en carrusel y opinión rápida en X."
+        },
+        "parametros": "Añade 2 ejemplos de posts tuyos anteriores si quieres que respete mejor tu estilo de redacción.",
+        "cuando_no_usarlo": "Cuando aún no tienes una opinión o caso real que aportar (la IA terminará inventando consejos genéricos).",
+        "fuente": "Propio / probado"
+      },
+      {
+        "id": "img-ui-icono-008",
+        "slug": "set-iconos-isometricos-cohesivos",
+        "titulo": "Iconos limpios e isométricos para landing pages",
+        "tipo": "prompt",
+        "categoria": "imagenes",
+        "tags": ["ui", "iconos", "3d"],
+        "herramienta": "Midjourney / Ideogram",
+        "dificultad": "facil",
+        "actualizado": "2026-12-14",
+        "resumen": "Mantén un estilo visual idéntico entre todos los iconos o mini ilustraciones de tu sitio web sin contratar un pack distinto.",
+        "variables": ["OBJETO_ICONO", "COLOR_ACENTO"],
+        "contenido": "Single minimalist isometric 3D icon of [OBJETO_ICONO], smooth matte clay and frosted glass textures, rounded geometry, primary accent color [COLOR_ACENTO] with soft neutral off-white base, centered composition, pure solid #f6f6f4 background, soft ambient occlusion lighting, clean UI design asset --no text watermark shadows cut off --ar 1:1",
+        "resultado": {
+          "imagen_url": "",
+          "alt": "Icono isométrico 3D limpio sobre fondo neutro para interfaz web",
+          "extracto": "Mantén exactamente la misma frase de textura e iluminación y solo cambia [OBJETO_ICONO] para que todo el set combine."
+        },
+        "parametros": "Usa siempre la misma semilla (--seed) o referencia de estilo si tu herramienta lo permite.",
+        "cuando_no_usarlo": "Para iconos diminutos de navegación (16px–24px); ahí siempre conviene usar SVG planos.",
+        "fuente": "Curado y probado"
+      }
+    ];
+
+    const CATEGORY_LABELS = {
+      "todos": "Todos",
+      "edicion-video": "Edición de video",
+      "e-commerce": "E-commerce",
+      "marketing": "Marketing",
+      "imagenes": "Imágenes",
+      "productividad": "Productividad"
+    };
+
+    const HEIGHT_CYCLE = ["medium", "tall", "compact", "medium", "compact", "tall", "medium", "compact"];
+
+    // Estado de la aplicación
+    let items = [...DEFAULT_DATA];
+    let activeCategory = "todos";
+    let activeType = "todos";
+    let searchQuery = "";
+    let currentModalItem = null;
+    let toastTimer = null;
+
+    // Referencias DOM
+    const cardsGrid = document.getElementById("cardsGrid");
+    const categoryPills = document.getElementById("categoryPills");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+    const emptyResetBtn = document.getElementById("emptyResetBtn");
+    const brandReset = document.getElementById("brandReset");
+    const jsonFileInput = document.getElementById("jsonFileInput");
+    const loadJsonBtn = document.getElementById("loadJsonBtn");
+    const dataSourceLabel = document.getElementById("dataSourceLabel");
+    const resetDataBtn = document.getElementById("resetDataBtn");
+
+    // Modal DOM
+    const detailModal = document.getElementById("detailModal");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const modalBadges = document.getElementById("modalBadges");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSummary = document.getElementById("modalSummary");
+    const modalImageWrap = document.getElementById("modalImageWrap");
+    const modalImage = document.getElementById("modalImage");
+    const modalContent = document.getElementById("modalContent");
+    const modalVarsWrap = document.getElementById("modalVarsWrap");
+    const modalVars = document.getElementById("modalVars");
+    const modalExtracto = document.getElementById("modalExtracto");
+    const modalParametros = document.getElementById("modalParametros");
+    const modalNoUsarlo = document.getElementById("modalNoUsarlo");
+    const modalMeta = document.getElementById("modalMeta");
+    const modalCopyBtn = document.getElementById("modalCopyBtn");
+
+    const toast = document.getElementById("toast");
+    const toastText = document.getElementById("toastText");
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatCategory(slug) {
+      if (CATEGORY_LABELS[slug]) return CATEGORY_LABELS[slug];
+      return String(slug || "General")
+        .replace(/-/g, " ")
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+    }
+
+    function getCategoryTheme(slug) {
+      const known = ["edicion-video", "e-commerce", "marketing", "imagenes", "productividad"];
+      return known.includes(slug) ? `theme-${slug}` : "theme-productividad";
+    }
+
+    function highlightVariables(text) {
+      const safe = escapeHtml(text);
+      return safe.replace(/\[([A-Z0-9_ÁÉÍÓÚÑ-]+)\]/g, '<span class="var-highlight">[$1]</span>');
+    }
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function copyTextToClipboard(text, buttonEl, defaultLabel = "Copiar") {
+      const finish = () => {
+        if (buttonEl) {
+          buttonEl.classList.add("copied");
+          buttonEl.textContent = "¡Copiado!";
+          setTimeout(() => {
+            buttonEl.classList.remove("copied");
+            buttonEl.textContent = defaultLabel;
+          }, 1600);
+        }
+        showToast("Prompt copiado al portapapeles");
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(finish).catch(() => fallbackCopy(text, finish));
+      } else {
+        fallbackCopy(text, finish);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        onDone();
+      } catch (err) {
+        showToast("No se pudo copiar automáticamente");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function renderCategoryPills() {
+      const categories = new Set(["todos"]);
+      items.forEach((item) => {
+        if (item.categoria) categories.add(item.categoria);
+      });
+
+      categoryPills.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill" + (activeCategory === cat ? " active" : "");
+        btn.textContent = formatCategory(cat);
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderCategoryPills();
+          renderCards();
+        });
+        categoryPills.appendChild(btn);
+      });
+    }
+
+    function getFilteredItems() {
+      const q = searchQuery.trim().toLowerCase();
+      return items.filter((item) => {
+        if (activeCategory !== "todos" && item.categoria !== activeCategory) return false;
+        if (activeType !== "todos" && item.tipo !== activeType) return false;
+        if (!q) return true;
+
+        const haystack = [
+          item.titulo,
+          item.resumen,
+          item.herramienta,
+          item.categoria,
+          item.contenido,
+          Array.isArray(item.tags) ? item.tags.join(" ") : ""
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        return haystack.includes(q);
+      });
+    }
+
+    function buildVisualHeader(item, idx) {
+      const heightClass = HEIGHT_CYCLE[idx % HEIGHT_CYCLE.length];
+      const themeClass = getCategoryTheme(item.categoria);
+      const extractText = item.resultado?.extracto || item.resumen || "";
+      const shortSnippet = extractText.length > 135 ? extractText.slice(0, 132) + "..." : extractText;
+      const imageUrl = (item.resultado?.imagen_url || "").trim();
+
+      if (imageUrl) {
+        return `
+          <div class="card-media" data-open="${escapeHtml(item.id)}">
+            <img src="${escapeHtml(imageUrl)}" alt="${escapeHtml(item.resultado?.alt || item.titulo)}" loading="lazy"
+                 onerror="this.parentElement.innerHTML='<div class=&quot;visual-preview ${heightClass} ${themeClass}&quot;><div class=&quot;visual-top&quot;><span class=&quot;visual-cat-label&quot;>${escapeHtml(formatCategory(item.categoria))}</span></div><div class=&quot;visual-snippet&quot;>${escapeHtml(shortSnippet)}</div></div>';" />
+          </div>
+        `;
+      }
+
+      return `
+        <div class="card-media" data-open="${escapeHtml(item.id)}">
+          <div class="visual-preview ${heightClass} ${themeClass}">
+            <div class="visual-top">
+              <span class="visual-cat-label">${escapeHtml(formatCategory(item.categoria))}</span>
+              <span class="badge ${item.tipo === "skill" ? "badge-skill" : "badge-prompt"}">
+                ${item.tipo === "skill" ? "Skill" : "Prompt"}
+              </span>
+            </div>
+            <div class="visual-snippet">${escapeHtml(shortSnippet)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCards() {
+      const filtered = getFilteredItems();
+      resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? "ficha" : "fichas"}`;
+
+      if (filtered.length === 0) {
+        cardsGrid.innerHTML = "";
+        emptyState.classList.add("visible");
+        return;
+      }
+
+      emptyState.classList.remove("visible");
+      cardsGrid.innerHTML = filtered
+        .map((item, idx) => {
+          const tagsHtml = (item.tags || [])
+            .slice(0, 4)
+            .map((tag) => `<span class="tag">#${escapeHtml(tag)}</span>`)
+            .join("");
+
+          return `
+            <article class="card">
+              ${buildVisualHeader(item, idx)}
+              <div class="card-body">
+                <div class="card-meta-row">
+                  <span class="badge badge-tool">${escapeHtml(item.herramienta || "IA")}</span>
+                  <span style="font-size:11px; color:var(--text-soft); text-transform:capitalize;">
+                    ${escapeHtml(item.dificultad || "")}
+                  </span>
+                </div>
+                <h3 class="card-title" data-open="${escapeHtml(item.id)}">${escapeHtml(item.titulo)}</h3>
+                <p class="card-summary">${escapeHtml(item.resumen)}</p>
+                ${tagsHtml ? `<div class="tags">${tagsHtml}</div>` : ""}
+              </div>
+              <div class="card-footer">
+                <button type="button" class="btn-copy" data-copy="${escapeHtml(item.id)}">Copiar</button>
+                <button type="button" class="btn-view" data-open="${escapeHtml(item.id)}">Ver ficha</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      // Eventos en tarjetas
+      cardsGrid.querySelectorAll("[data-open]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const found = items.find((i) => i.id === el.dataset.open);
+          if (found) openModal(found);
+        });
+      });
+
+      cardsGrid.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const found = items.find((i) => i.id === btn.dataset.copy);
+          if (found) copyTextToClipboard(found.contenido, btn, "Copiar");
+        });
+      });
+    }
+
+    function openModal(item) {
+      currentModalItem = item;
+      const isSkill = item.tipo === "skill";
+
+      modalBadges.innerHTML = `
+        <span class="badge ${isSkill ? "badge-skill" : "badge-prompt"}">${isSkill ? "Skill" : "Prompt"}</span>
+        <span class="badge badge-tool">${escapeHtml(formatCategory(item.categoria))}</span>
+        <span class="badge badge-tool">${escapeHtml(item.herramienta || "IA")}</span>
+      `;
+
+      modalTitle.textContent = item.titulo;
+      modalSummary.textContent = item.resumen || "";
+
+      const imgUrl = (item.resultado?.imagen_url || "").trim();
+      if (imgUrl) {
+        modalImageWrap.style.display = "block";
+        modalImage.src = imgUrl;
+        modalImage.alt = item.resultado?.alt || item.titulo;
+      } else {
+        modalImageWrap.style.display = "none";
+        modalImage.src = "";
+      }
+
+      modalContent.innerHTML = highlightVariables(item.contenido || "");
+
+      const vars = Array.isArray(item.variables) ? item.variables : [];
+      if (vars.length > 0) {
+        modalVarsWrap.style.display = "block";
+        modalVars.innerHTML = vars.map((v) => `<span class="var-pill">[${escapeHtml(v)}]</span>`).join("");
+      } else {
+        modalVarsWrap.style.display = "none";
+      }
+
+      modalExtracto.textContent = item.resultado?.extracto || "Sin extracto registrado.";
+      modalParametros.textContent = item.parametros || "No requiere ajustes adicionales.";
+      modalNoUsarlo.textContent = item.cuando_no_usarlo || "Sin restricciones específicas documentadas.";
+      modalMeta.textContent = `Fuente: ${item.fuente || "No especificada"} · Actualizado: ${item.actualizado || "—"}`;
+
+      modalCopyBtn.textContent = "Copiar prompt";
+      modalCopyBtn.classList.remove("copied");
+
+      detailModal.classList.add("open");
+      detailModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      detailModal.classList.remove("open");
+      detailModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      currentModalItem = null;
+    }
+
+    function resetFilters() {
+      activeCategory = "todos";
+      activeType = "todos";
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      document.querySelectorAll(".type-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.type === "todos");
+      });
+      renderCategoryPills();
+      renderCards();
+    }
+
+    // Listeners globales
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle("visible", searchQuery.length > 0);
+      renderCards();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      searchInput.focus();
+      renderCards();
+    });
+
+    document.querySelectorAll(".type-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeType = btn.dataset.type;
+        document.querySelectorAll(".type-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCards();
+      });
+    });
+
+    emptyResetBtn.addEventListener("click", resetFilters);
+    brandReset.addEventListener("click", (e) => {
+      e.preventDefault();
+      resetFilters();
+    });
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    detailModal.addEventListener("click", (e) => {
+      if (e.target === detailModal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && detailModal.classList.contains("open")) closeModal();
+    });
+
+    modalCopyBtn.addEventListener("click", () => {
+      if (currentModalItem) {
+        copyTextToClipboard(currentModalItem.contenido, modalCopyBtn, "Copiar prompt");
+      }
+    });
+
+    // Carga opcional de data.json externo usando FileReader
+    loadJsonBtn.addEventListener("click", () => jsonFileInput.click());
+
+    jsonFileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!Array.isArray(parsed)) {
+            throw new Error("El JSON debe ser un arreglo de fichas [...]");
+          }
+          items = parsed;
+          resetFilters();
+          dataSourceLabel.textContent = `Cargado desde "${file.name}" (${items.length} fichas)`;
+          resetDataBtn.style.display = "inline";
+          showToast(`Se cargaron ${items.length} fichas de ${file.name}`);
+        } catch (err) {
+          showToast("Error al leer el JSON: revisa el formato");
+        } finally {
+          jsonFileInput.value = "";
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+    });
+
+    resetDataBtn.addEventListener("click", () => {
+      items = [...DEFAULT_DATA];
+      resetFilters();
+      dataSourceLabel.textContent = `Mostrando datos de ejemplo integrados (${items.length} fichas)`;
+      resetDataBtn.style.display = "none";
+      showToast("Datos de ejemplo restaurados");
+    });
+
+    // Render inicial
+    renderCategoryPills();
+    renderCards();
+  </script>
+</body>
+</html>
