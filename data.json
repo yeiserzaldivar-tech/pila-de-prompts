@@ -48,5 +48,79 @@
     "parametros": "Funciona bien con transcripciones de audio pegadas tal cual.",
     "cuando_no_usarlo": "Si necesitas un acta formal literal para temas legales o contratos.",
     "fuente": "Propio / probado"
+  },
+    {
+    "id": "video-003",
+    "slug": "guion-short-30-segundos-retencion",
+    "titulo": "Guion de 30 segundos con estructura de retención",
+    "tipo": "prompt",
+    "categoria": "edicion-video",
+    "tags": ["guion", "shorts", "retencion"],
+    "herramienta": "ChatGPT / Claude",
+    "dificultad": "facil",
+    "actualizado": "2026-12-22",
+    "resumen": "Convierte una idea suelta en un guion ágil de 30 segundos con gancho, desarrollo rápido y cierre.",
+    "variables": [
+      "IDEA_CENTRAL",
+      "PUBLICO_OBJETIVO"
+    ],
+    "contenido": "Escribe un guion hablado de máximo 75 palabras (unos 30 segundos) sobre [IDEA_CENTRAL] para [PUBLICO_OBJETIVO]. Estructura:\n1. Gancho directo (1 frase sin saludo).\n2. Problema o mito en 1 frase.\n3. Solución práctica en 2-3 pasos cortos.\n4. Cierre de 1 frase que invite a guardar o probar.\nUsa frases cortas y lenguaje natural, como si lo contaras en voz alta.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Guion de ~75 palabras dividido en 4 bloques listos para grabar en una toma."
+    },
+    "parametros": "Léelo en voz alta con cronómetro; si pasa de 35 segundos, recorta adjetivos.",
+    "cuando_no_usarlo": "Para tutoriales técnicos complejos que requieren mostrar muchos pasos en pantalla.",
+    "fuente": "Propio / probado"
+  },
+  {
+    "id": "video-004",
+    "slug": "lista-b-roll-por-frases",
+    "titulo": "Lista de B-roll y cortes cada 3 segundos",
+    "tipo": "prompt",
+    "categoria": "edicion-video",
+    "tags": ["b-roll", "edicion", "ritmo"],
+    "herramienta": "Claude / ChatGPT",
+    "dificultad": "facil",
+    "actualizado": "2026-12-22",
+    "resumen": "Convierte un guion ya escrito en una tabla con qué toma visual poner y qué texto mostrar en cada corte.",
+    "variables": [
+      "GUION_COMPLETO"
+    ],
+    "contenido": "Toma este guion y divídelo en cortes de 3 a 4 segundos para edición vertical:\n[GUION_COMPLETO]\n\nDevuelve una tabla con 4 columnas:\n- Frase exacta del guion\n- Toma de B-roll o acción visual (grabable con móvil)\n- Texto corto en pantalla (máximo 4 palabras)\n- Cambio de ritmo o efecto (zoom, corte seco, silencio, etc.)",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Frase: 'No empieces saludando' | B-roll: Mano tachando un guion | Texto: 'SIN SALUDOS' | Efecto: Zoom rápido"
+    },
+    "parametros": "Ideal para editar en CapCut, Premiere o DaVinci sin quedarte sin ideas de apoyo visual.",
+    "cuando_no_usarlo": "Cuando el video es un monólogo íntimo o una historia seria donde tantos cortes distraen.",
+    "fuente": "Propio / probado"
+  },
+  {
+    "id": "video-005",
+    "slug": "subtitulos-dinamicos-palabras-clave",
+    "titulo": "Skill: marcar palabras clave para subtítulos",
+    "tipo": "skill",
+    "categoria": "edicion-video",
+    "tags": ["subtitulos", "capcut", "estilo"],
+    "herramienta": "ChatGPT / Claude",
+    "dificultad": "facil",
+    "actualizado": "2026-12-22",
+    "resumen": "Selecciona qué palabras resaltar en color o tamaño dentro de tus subtítulos para guiar la lectura.",
+    "variables": [
+      "TRANSCRIPCION"
+    ],
+    "contenido": "Actúa como editor de video vertical. Lee esta transcripción:\n[TRANSCRIPCION]\n\nDevuélvela exactamente igual pero en líneas cortas de 3 a 5 palabras por bloque, y pon en MAYÚSCULAS únicamente las 1 o 2 palabras de mayor impacto emocional o informativo en cada bloque para resaltarlas en los subtítulos. No cambies ninguna palabra del texto original.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Deja de perder\nla mitad de tu AUDIENCIA\nen los primeros\nTRES segundos."
+    },
+    "parametros": "Evita resaltar artículos o conectores; solo verbos fuertes, números o conceptos clave.",
+    "cuando_no_usarlo": "Si tu audiencia prefiere subtítulos accesibles y uniformes sin resaltados llamativos.",
+    "fuente": "Propio / probado"
   }
+
 ]
