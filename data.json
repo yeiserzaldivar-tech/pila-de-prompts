@@ -1,0 +1,52 @@
+[
+  {
+    "id": "prueba-001",
+    "slug": "ganchos-3-segundos-reels",
+    "titulo": "5 ganchos de 3 segundos para videos cortos",
+    "tipo": "prompt",
+    "categoria": "edicion-video",
+    "tags": ["ganchos", "reels", "shorts"],
+    "herramienta": "ChatGPT / Claude",
+    "dificultad": "facil",
+    "actualizado": "2026-12-22",
+    "resumen": "Genera aperturas directas para evitar que la audiencia deslice en los primeros segundos.",
+    "variables": [
+      "TEMA_DEL_VIDEO",
+      "PUBLICO",
+      "ERROR_COMUN"
+    ],
+    "contenido": "Escribe 5 ganchos de apertura (máximo 12 palabras cada uno) para un video corto sobre [TEMA_DEL_VIDEO] dirigido a [PUBLICO]. Cada gancho debe señalar o contrastar con [ERROR_COMUN]. Evita saludos, introducciones largas y frases genéricas tipo \"en este video te voy a mostrar\".",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Ejemplo: 'Deja de editar tus cortes así si quieres que vean el video completo.'"
+    },
+    "parametros": "Idioma español neutro. Pide 1 variación más seria si tu nicho es B2B.",
+    "cuando_no_usarlo": "Cuando el video depende de una escena visual lenta donde hablar de golpe rompe el ritmo.",
+    "fuente": "Propio / probado"
+  },
+  {
+    "id": "prueba-002",
+    "slug": "skill-resumen-notas-accionables",
+    "titulo": "Skill: convertir notas sueltas en lista de acciones",
+    "tipo": "skill",
+    "categoria": "productividad",
+    "tags": ["resumen", "notas", "tareas"],
+    "herramienta": "Claude / ChatGPT",
+    "dificultad": "facil",
+    "actualizado": "2026-12-22",
+    "resumen": "Transforma un texto desordenado o apuntes de reunión en pasos concretos con responsable y prioridad.",
+    "variables": [
+      "TEXTO_DESORDENADO"
+    ],
+    "contenido": "Actúa como asistente de organización. Lee estas notas:\n[TEXTO_DESORDENADO]\n\nDevuelve únicamente:\n1. Decisiones tomadas (máximo 5 viñetas).\n2. Acciones pendientes en una tabla con: Tarea, Prioridad (Alta/Media/Baja) y Bloqueo o duda.\n3. Preguntas abiertas que no quedaron claras.\n\nNo inventes fechas ni responsables que no aparezcan en el texto.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Separa decisiones, tabla de tareas por prioridad y dudas abiertas sin relleno."
+    },
+    "parametros": "Funciona bien con transcripciones de audio pegadas tal cual.",
+    "cuando_no_usarlo": "Si necesitas un acta formal literal para temas legales o contratos.",
+    "fuente": "Propio / probado"
+  }
+]
