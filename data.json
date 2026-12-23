@@ -245,7 +245,254 @@
     "parametros": "Ideal para sacar una semana entera de contenido a partir de un solo tema fuerte.",
     "cuando_no_usarlo": "Cuando el tema requiere rigor técnico estricto donde el humor o la polémica no aportan valor.",
     "fuente": "Propio / pendiente de prueba manual"
+  },  {
+    "id": "guion-001",
+    "slug": "guionista-de-videos-cortos",
+    "titulo": "Guionista de videos cortos (30–60 s)",
+    "tipo": "prompt",
+    "categoria": "guiones",
+    "tags": ["guiones", "shorts", "reels"],
+    "herramienta": "ChatGPT / Claude / Gemini",
+    "dificultad": "facil",
+    "actualizado": "2026-12-23",
+    "resumen": "Convierte una idea o tema en un guion listo para grabar con gancho, desarrollo claro y cierre.",
+    "variables": [
+      "IDEA_O_TEMA",
+      "DURACION_SEGUNDOS",
+      "PUBLICO_OBJETIVO"
+    ],
+    "contenido": "Escribe un guion hablado de aproximadamente [DURACION_SEGUNDOS] segundos sobre [IDEA_O_TEMA] para [PUBLICO_OBJETIVO].\nEstructura:\n1. Gancho (primeros 3 segundos, sin saludos).\n2. Desarrollo (3 puntos breves y accionables).\n3. Cierre (1 frase que invite a guardar o comentar).\nUsa frases cortas, naturales y fáciles de decir en voz alta.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Guion limpio dividido por bloques de tiempo y listo para leer en teleprompter."
+    },
+    "parametros": "Calcula ~130–150 palabras por minuto al leer en voz alta.",
+    "cuando_no_usarlo": "Si necesitas un guion comercial con guiones legales o disclaimers obligatorios.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "guion-002",
+    "slug": "convertidor-texto-en-storytelling",
+    "titulo": "Convertidor de texto en storytelling",
+    "tipo": "prompt",
+    "categoria": "guiones",
+    "tags": ["storytelling", "narrativa", "conexion"],
+    "herramienta": "Claude / ChatGPT",
+    "dificultad": "media",
+    "actualizado": "2026-12-23",
+    "resumen": "Transforma una experiencia, dato o nota suelta en una microhistoria con tensión y aprendizaje.",
+    "variables": [
+      "HECHO_O_EXPERIENCIA",
+      "LECCION_FINAL"
+    ],
+    "contenido": "Convierte esta experiencia en una historia corta para video vertical:\nHecho: [HECHO_O_EXPERIENCIA]\nLección final: [LECCION_FINAL]\n\nSigue este arco:\n- Situación inicial en 1 línea.\n- El error, fricción o giro inesperado.\n- Qué cambió al resolverlo.\n- Cierre conectado con [LECCION_FINAL].\nNo inventes detalles que no estén en la entrada.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Microhistoria con inicio, giro y moraleja sin sonar a discurso motivacional vacío."
+    },
+    "parametros": "Funciona mejor con anécdotas reales de trabajo o pruebas fallidas.",
+    "cuando_no_usarlo": "Cuando el público busca una ficha rápida de referencia sin contexto narrativo.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "guion-003",
+    "slug": "simplificador-explicaciones-complejas",
+    "titulo": "Simplificador de explicaciones complejas",
+    "tipo": "prompt",
+    "categoria": "guiones",
+    "tags": ["educacion", "claridad", "analogias"],
+    "herramienta": "ChatGPT / Claude / Gemini",
+    "dificultad": "facil",
+    "actualizado": "2026-12-23",
+    "resumen": "Traduce un concepto técnico o denso a una analogía cotidiana entendible en segundos.",
+    "variables": [
+      "CONCEPTO_TECNICO",
+      "ANALOGIA_COTIDIANA"
+    ],
+    "contenido": "Explica [CONCEPTO_TECNICO] como si se lo contaras a alguien sin base técnica, usando una analogía relacionada con [ANALOGIA_COTIDIANA].\nEntrega:\n1. Definición en 1 frase sin jerga.\n2. La analogía aplicada.\n3. Qué límite tiene esa analogía (para no confundir).",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Explicación clara + analogía práctica + aclaración de límites."
+    },
+    "parametros": "Revisa siempre que la analogía no distorsione el funcionamiento real.",
+    "cuando_no_usarlo": "En documentación técnica oficial o auditorías donde la precisión literal es obligatoria.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "prod-001",
+    "slug": "planificador-escenas-y-broll",
+    "titulo": "Planificador de escenas y B-roll",
+    "tipo": "prompt",
+    "categoria": "produccion",
+    "tags": ["b-roll", "escenas", "edicion"],
+    "herramienta": "Claude / ChatGPT",
+    "dificultad": "facil",
+    "actualizado": "2026-12-23",
+    "resumen": "Divide un guion en planos y sugerencias de B-roll filmables con móvil para mantener el ritmo.",
+    "variables": [
+      "GUION"
+    ],
+    "contenido": "Divide este guion en escenas de 3 a 5 segundos para grabación vertical:\n[GUION]\n\nDevuelve una tabla con:\n- Escena #\n- Línea del guion\n- Plano / B-roll sugerido (grabable con teléfono)\n- Texto corto en pantalla",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Tabla de rodaje lista para grabar en una sola sesión sin improvisar planos."
+    },
+    "parametros": "Agrupa tomas en el mismo lugar para grabarlas todas juntas.",
+    "cuando_no_usarlo": "En piezas de animación ya guionizadas cuadro a cuadro.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "prod-002",
+    "slug": "generador-subtitulos-por-escenas",
+    "titulo": "Skill: generador de subtítulos por escenas",
+    "tipo": "skill",
+    "categoria": "produccion",
+    "tags": ["subtitulos", "retencion", "formato"],
+    "herramienta": "ChatGPT / Claude",
+    "dificultad": "facil",
+    "actualizado": "2026-12-23",
+    "resumen": "Formatea una transcripción en bloques cortos de lectura rápida y destaca palabras clave.",
+    "variables": [
+      "TRANSCRIPCION"
+    ],
+    "contenido": "Convierte esta transcripción en bloques de subtítulos para video vertical (máximo 4-5 palabras por línea, sin alterar las palabras originales):\n[TRANSCRIPCION]\n\nResalta en MAYÚSCULAS solo 1 palabra clave o cifra por bloque. Separa cada bloque con una línea en blanco.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Bloques limpios listos para pegar o revisar en tu editor de subtítulos."
+    },
+    "parametros": "Evita poner todo el bloque en mayúsculas para no cansar la vista.",
+    "cuando_no_usarlo": "Cuando necesites subtítulos con marcas de tiempo exactas (SRT/VTT) generadas por audio.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },  {
+    "id": "opt-001",
+    "slug": "generador-titulos-y-portadas",
+    "titulo": "Generador de títulos y portadas",
+    "tipo": "prompt",
+    "categoria": "optimizacion",
+    "tags": ["titulos", "portadas", "ctr"],
+    "herramienta": "ChatGPT / Claude / Gemini",
+    "dificultad": "facil",
+    "actualizado": "2026-12-23",
+    "resumen": "Propone combinaciones de título y texto de portada que se complementan sin repetir exactamente lo mismo.",
+    "variables": [
+      "TEMA_DEL_VIDEO",
+      "PLATAFORMA"
+    ],
+    "contenido": "Crea 6 opciones de título + texto de portada para un video en [PLATAFORMA] sobre [TEMA_DEL_VIDEO].\nReglas:\n- El título debe dar contexto o promesa clara.\n- La portada debe tener máximo 3-4 palabras de alto impacto.\n- No repitas las mismas palabras entre título y portada.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "6 pares de título + portada listos para probar A/B antes de publicar."
+    },
+    "parametros": "Prioriza claridad sobre clickbait vacío para no dañar la retención.",
+    "cuando_no_usarlo": "En formatos donde el feed no muestra portada separada del primer cuadro.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "opt-002",
+    "slug": "descripciones-y-cta-publicaciones",
+    "titulo": "Descripciones y llamadas a la acción",
+    "tipo": "prompt",
+    "categoria": "optimizacion",
+    "tags": ["copy", "cta", "caption"],
+    "herramienta": "ChatGPT / Claude / Gemini",
+    "dificultad": "facil",
+    "actualizado": "2026-12-23",
+    "resumen": "Redacta pies de foto breves con una pregunta de conversación o un CTA alineado al objetivo del video.",
+    "variables": [
+      "RESUMEN_DEL_VIDEO",
+      "OBJETIVO_CTA"
+    ],
+    "contenido": "Escribe 3 opciones de descripción para redes sociales basadas en este video:\n[RESUMEN_DEL_VIDEO]\n\nObjetivo del cierre: [OBJETIVO_CTA] (ej. guardar, comentar, visitar enlace).\nIncluye 1 línea inicial, 1-2 frases de contexto y 3-5 etiquetas relevantes sin relleno.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "3 captions cortas adaptadas a guardar, debatir o redirigir."
+    },
+    "parametros": "Pide un solo CTA por publicación para no dispersar al lector.",
+    "cuando_no_usarlo": "Cuando el guion ya incluye un cierre verbal muy largo y repetitivo.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "reu-001",
+    "slug": "reutilizador-de-contenido-largo",
+    "titulo": "Skill: reutilizador de contenido a Shorts",
+    "tipo": "skill",
+    "categoria": "reutilizacion",
+    "tags": ["reutilizacion", "shorts", "flujo"],
+    "herramienta": "Claude / ChatGPT",
+    "dificultad": "media",
+    "actualizado": "2026-12-23",
+    "resumen": "Extrae piezas independientes de un artículo, guion largo o transcripción para convertirlas en videos cortos.",
+    "variables": [
+      "TEXTO_O_TRANSCRIPCION"
+    ],
+    "contenido": "Extrae de este material largo entre 3 y 5 ideas autosuficientes para videos cortos:\n[TEXTO_O_TRANSCRIPCION]\n\nPara cada idea devuelve:\n- Ángulo central\n- Gancho de apertura\n- 3 puntos clave del fragmento\nNo inventes datos que no aparezcan en el texto original.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Lote de clips temáticos independientes listos para guionizar."
+    },
+    "parametros": "Funciona mejor con entrevistas, tutoriales o notas de trabajo de más de 500 palabras.",
+    "cuando_no_usarlo": "En textos breves que ya caben enteros en un solo video.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "reu-002",
+    "slug": "calendario-editorial-semanal",
+    "titulo": "Calendario editorial inteligente",
+    "tipo": "prompt",
+    "categoria": "reutilizacion",
+    "tags": ["calendario", "planificacion", "consistencia"],
+    "herramienta": "ChatGPT / Claude / Gemini",
+    "dificultad": "facil",
+    "actualizado": "2026-12-23",
+    "resumen": "Distribuye tus ideas y piezas reutilizadas en una semana realista según tu frecuencia de publicación.",
+    "variables": [
+      "IDEAS_DISPONIBLES",
+      "DIAS_POR_SEMANA"
+    ],
+    "contenido": "Organiza estas ideas en un calendario de [DIAS_POR_SEMANA] publicaciones para la semana:\n[IDEAS_DISPONIBLES]\n\nAlterna formatos (educativo, prueba/ejemplo, reutilización) y agrega una nota breve de qué grabar o editar primero para ahorrar tiempo.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Plan semanal balanceado con orden de producción sugerido."
+    },
+    "parametros": "Ajusta el calendario a tu capacidad real (20–25 h/semana si gestionas todo el ecosistema).",
+    "cuando_no_usarlo": "Si estás cubriendo una noticia o lanzamiento puntual con fecha fija.",
+    "fuente": "Propio / pendiente de prueba manual"
+  },
+  {
+    "id": "reu-003",
+    "slug": "analizador-rendimiento-contenido",
+    "titulo": "Analizador de rendimiento de contenido",
+    "tipo": "prompt",
+    "categoria": "reutilizacion",
+    "tags": ["metricas", "iteracion", "retencion"],
+    "herramienta": "Claude / ChatGPT",
+    "dificultad": "media",
+    "actualizado": "2026-12-23",
+    "resumen": "Compara métricas reales de tus videos y propone hipótesis concretas para la siguiente tanda.",
+    "variables": [
+      "METRICAS_Y_TITULOS"
+    ],
+    "contenido": "Revisa estos resultados reales de publicaciones (sin inventar causas ni prometer viralidad):\n[METRICAS_Y_TITULOS]\n\nDevuelve:\n1. Patrón común en las piezas con mejor retención o guardados.\n2. Principal cuello de botella probable (gancho, ritmo o cierre).\n3. 2 hipótesis de prueba para el próximo lote.",
+    "resultado": {
+      "imagen_url": "",
+      "alt": "",
+      "extracto": "Lectura de patrones + hipótesis accionables para iterar sin adivinar."
+    },
+    "parametros": "Incluye retención en los primeros segundos, tasa de finalización y guardados si los tienes.",
+    "cuando_no_usarlo": "Con muestras de 1 o 2 videos donde la variabilidad aleatoria es muy alta.",
+    "fuente": "Propio / pendiente de prueba manual"
   }
+
+
 
 
 ]
