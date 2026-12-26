@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pila de Prompts — Flujos y Prompts de IA para Creadores</title>
+  <title>TheInputLabs — Flujos y Prompts de IA para Creadores</title>
   <style>
     :root {
       --bg: #f6f8f6;
@@ -37,15 +37,31 @@
       margin-bottom: 1.75rem;
     }
 
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
     header h1 {
       font-size: 2rem;
       color: var(--accent);
-      margin-bottom: 0.35rem;
+      margin: 0;
     }
 
     header p {
       color: var(--muted);
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto;
     }
 
@@ -278,7 +294,7 @@
 
     /* Newsletter */
     .newsletter-box {
-      max-width: 600px;
+      max-width: 620px;
       margin: 3rem auto 1.5rem;
       padding: 1.75rem 1.5rem;
       background: var(--surface);
@@ -291,7 +307,7 @@
     .newsletter-box h3 {
       color: var(--accent);
       margin-bottom: 0.35rem;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
     }
 
     .newsletter-box p {
@@ -339,7 +355,10 @@
 <body>
   <div class="container">
     <header>
-      <h1>Pila de Prompts</h1>
+      <div class="brand">
+        <img src="logo.png" alt="Logo TheInputLabs" class="brand-logo" onerror="this.style.display='none'" />
+        <h1>TheInputLabs</h1>
+      </div>
       <p>Prompts y skills probados en español para crear, guionizar, editar y reutilizar videos cortos con IA.</p>
     </header>
 
@@ -368,9 +387,9 @@
     <main class="grid" id="catalogGrid"></main>
 
     <!-- Bloque Newsletter: reemplaza TU_URL_DE_FORMULARIO por tu enlace de Substack o Beehiiv -->
-    <section class="newsletter-box" aria-label="Newsletter La Pila Semanal">
-      <h3>La Pila Semanal</h3>
-      <p>1 flujo probado en Claude para Shorts/Reels, 1 ajuste de retención y el enlace a las fichas nuevas. Sin relleno.</p>
+    <section class="newsletter-box" aria-label="Newsletter Labs Notes">
+      <h3>Labs Notes</h3>
+      <p>Cada semana: 1 <strong>Input del lector</strong> (un problema real de contenido) → 1 <strong>Output recomendado</strong> (flujo probado en Claude). Sin relleno.</p>
       <form action="TU_URL_DE_FORMULARIO" method="post" target="_blank">
         <input type="email" name="email" placeholder="tu@correo.com" required />
         <button type="submit">Suscribirme</button>
@@ -378,7 +397,7 @@
     </section>
 
     <footer>
-      <p>Pila de Prompts · Catálogo gratuito en actualización constante desde <code>data.json</code></p>
+      <p>TheInputLabs · Catálogo gratuito en actualización constante desde <code>data.json</code></p>
     </footer>
   </div>
 
